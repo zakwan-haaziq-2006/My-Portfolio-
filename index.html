@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakwan Haaziq K | AI & Data Science Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS Variables & Global Reset --- */
+        :root {
+            --bg-main: #071021; /* deep technical navy */
+            --bg-secondary: #0e2130;
+            --bg-card: #0b1620;
+            --text-primary: #dff6ff;
+            --text-secondary: #9fbfcf;
+            --accent: #00c6ff; /* cyan/teal accent */
+            --accent-hover: #00a7d9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--accent);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, rgba(0,198,255,0.95), rgba(0,167,217,0.95));
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(3,18,30,0.85);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Roboto Mono', monospace;
+            letter-spacing: 0.06em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h3 {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin: 1rem 0;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .hero-content p .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--accent);
+            color: var(--bg-main);
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            border: 2px solid var(--accent);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--bg-main);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .img-container {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(0,198,255,0.12);
+            box-shadow: 0 8px 30px rgba(0,198,255,0.08);
+            position: relative;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* FIX FOR HEAD CUTOFF: Aligns image to the top */
+            object-position: top; 
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--bg-card);
+            border: 1px solid #ffffff10;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        /* --- Experience Timeline --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(#002831, var(--accent));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bg-main);
+            border: 3px solid var(--accent);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.6rem;
+            background-color: var(--accent);
+            color: var(--bg-main);
+            border-radius: 4px;
+            font-weight: 600;
+            transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+            border: 1px solid rgba(0,198,255,0.15);
+            box-shadow: 0 6px 18px rgba(0,198,255,0.06);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background-color: var(--accent-hover);
+            color: var(--bg-main);
+            box-shadow: 0 10px 30px rgba(0,198,255,0.08);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* --- Projects Grid --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #ffffff10;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0,198,255,0.18);
+            box-shadow: 0 14px 40px rgba(0,198,255,0.06), 0 6px 18px rgba(0,0,0,0.45);
+        }
+
+        .project-info {
+            padding: 2rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .project-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background-color: var(--bg-secondary);
+            border-radius: 20px;
+            color: var(--text-secondary);
+        }
+
+        /* --- Education Section --- */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .edu-card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #ffffff10;
+            border-left: 5px solid var(--accent);
+        }
+        .edu-card h3 {
+            margin-bottom: 0.5rem;
+        }
+        .edu-institution {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .edu-details {
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        /* --- Contact & Footer --- */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        footer {
+            background-color: var(--bg-secondary);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 4rem;
+            border-top: 1px solid #ffffff10;
+        }
+
+        /* --- Responsive Media Queries --- */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 12rem;
+                gap: 3rem;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .img-container {
+                width: 300px;
+                height: 300px;
+            }
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item::after {
+                left: 21px;
+            }
+            .right {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#home" class="logo">ZH.</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h3>Hello, I am</h3>
+            <h1><span>Zakwan</span> Haaziq K</h1>
+            <p>An aspiring <span class="highlight">Computer Science Engineer</span> specializing in <span class="highlight">Artificial Intelligence, Machine Learning, and Data Science</span>. I build industry-level, real-time projects designed to solve real-world problems.</p>
+            <a href="#projects" class="btn">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+        <div class="hero-image">
+            <div class="img-container">
+                <img src="download.png" alt="Zakwan Haaziq K">
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-tag"><i class="fas fa-fire"></i> Pytorch</span>
+            <span class="skill-tag"><i class="fas fa-brain"></i> TensorFlow</span>
+            <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
+            <span class="skill-tag"><i class="fas fa-code"></i> C / C++</span>
+            <span class="skill-tag"><i class="fab fa-html5"></i> HTML / CSS</span>
+            <span class="skill-tag"><i class="fas fa-robot"></i> Machine Learning</span>
+            <span class="skill-tag"><i class="fas fa-network-wired"></i> Deep Learning</span>
+            <span class="skill-tag"><i class="fas fa-eye"></i> OpenCV</span>
+            <span class="skill-tag"><i class="fas fa-chart-bar"></i> Power BI</span>
+            <span class="skill-tag"><i class="fas fa-table"></i> Tableau</span>
+            <span class="skill-tag"><i class="fas fa-file-excel"></i> MS Excel</span>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Internship Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <span class="timeline-date">Aug 2025 - Present</span>
+                    <h3>Data Analyst Intern</h3>
+                    <h4>Novi Tech Research & Development Pvt. Ltd.</h4>
+                    <p>Learning BI tools like Tableau and Power BI, developing dashboards for efficient analysis and visualization[cite: 60].</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <span class="timeline-date">Sep 2025 - Oct 2025</span>
+                    <h3>Data Science Intern</h3>
+                    <h4>Cod Soft</h4>
+                    <p>Learned many Data Science core concepts and successfully completed 5 tasks[cite: 19].</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <span class="timeline-date">Sep 2025 - Oct 2025</span>
+                    <h3>Machine Learning Intern</h3>
+                    <h4>Cod Soft</h4>
+                    <p>Learned many Machine learning core concepts and successfully completed 5 tasks[cite: 15].</p>
+                </div>
+            </div>
+             <div class="timeline-item right">
+                <div class="timeline-content">
+                    <span class="timeline-date">Jun 2025 - Aug 2025</span>
+                    <h3>AI Online Intern</h3>
+                    <h4>Novi Tech Research & Development Pvt. Ltd.</h4>
+                    <p>Learned and developed industry-level projects on ML, DL, and OpenCV with hands-on experience[cite: 56].</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Bone Fracture Detection</h3>
+                    <p>Built an end-to-end real-time bone fracture detection system using Pytorch, achieving a high accuracy of around 98%[cite: 33].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Pytorch</span>
+                        <span class="tech-tag">Deep Learning</span>
+                        <span class="tech-tag">Real-time</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Jarvis Voice Assistant</h3>
+                    <p>A personal voice assistant to automate PC tasks like opening the web, playing music, and telling the date[cite: 73].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Automation</span>
+                        <span class="tech-tag">Voice Recognition</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Interactive Data Dashboard</h3>
+                    <p>Built an interactive dashboard on real-time data with BI tools like Tableau and Microsoft Power BI for effective analysis[cite: 86].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Power BI</span>
+                        <span class="tech-tag">Tableau</span>
+                        <span class="tech-tag">Data Visualization</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Driver Drowsiness Detection</h3>
+                    <p>A real-time drowsiness detection system for drivers that triggers an alarm when drowsiness is detected[cite: 75].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Safety Tech</span>
+                        <span class="tech-tag">Real-time</span>
+                        <span class="tech-tag">Alarm System</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Wheat Disease Classification</h3>
+                    <p>A real-time, end-to-end industry-level wheat disease classification system. This was a Smart India Hackathon project (2025)[cite: 38].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Hackathon</span>
+                        <span class="tech-tag">Industry Level</span>
+                        <span class="tech-tag">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+
+             <div class="project-card">
+                <div class="project-info">
+                    <h3>License Number Extraction</h3>
+                    <p>A real-time license plate detection and extraction system that pulls license numbers directly from images[cite: 88].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">OCR</span>
+                        <span class="tech-tag">Image Processing</span>
+                        <span class="tech-tag">Detection</span>
+                    </div>
+                </div>
+            </div>
+
+             <div class="project-card">
+                <div class="project-info">
+                    <h3>Heart Disease Chatbot</h3>
+                    <p>Built a real-time, end-to-end, UI-friendly chatbot for heart disease detection using machine learning and Streamlit UI[cite: 41].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Streamlit</span>
+                        <span class="tech-tag">Healthcare</span>
+                        <span class="tech-tag">Chatbot</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Real-time Object Detection</h3>
+                    <p>Real-time object detection using OpenCV technology with a predefined Caffe model to detect objects via webcam[cite: 79].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Caffe Model</span>
+                        <span class="tech-tag">Webcam</span>
+                    </div>
+                </div>
+            </div>
+
+             <div class="project-card">
+                <div class="project-info">
+                    <h3>Face Recognition Model</h3>
+                    <p>A face recognition model built with OpenCV technology which recognizes faces from a fed dataset with decent accuracy[cite: 81].</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Biometrics</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Security</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education Details</h2>
+        <div class="education-grid">
+            <div class="edu-card">
+                <h3>B.E. Computer Science and Engineering</h3>
+                <span class="edu-institution">C. Abdul Hakeem College of Engineering and Technology, Melvisharam</span>
+                <div class="edu-details">
+                    <span>Sep 2024 - Present</span>
+                    <span>CGPA: 9.01</span>
+                </div>
+            </div>
+            <div class="edu-card">
+                <h3>Senior Secondary (XII)</h3>
+                <span class="edu-institution">K. H. Matriculation Boys Higher Secondary School, Melvisharam</span>
+                <div class="edu-details">
+                    <span>Mar 2023 - Mar 2024</span>
+                    <span>Percentage: 86.6%</span>
+                </div>
+            </div>
+             <div class="edu-card">
+                <h3>Secondary Education (X)</h3>
+                <span class="edu-institution">K. H. Matriculation Boys Higher Secondary School, Melvisharam</span>
+                <div class="edu-details">
+                    <span>Mar 2021 - Mar 2022</span>
+                    <span>Percentage: 86.8%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-item">
+                <i class="fas fa-envelope contact-icon"></i>
+                <p>zakwanhaaziq06@gmail.com</p>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone contact-icon"></i>
+                <p>+91 9025032244</p>
+            </div>
+            <a href="https://github.com/zakwan-haaziq-2006" target="_blank" class="contact-item">
+                <i class="fab fa-github contact-icon"></i>
+                <p>github.com/zakwan-haaziq-2006</p>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Zakwan Haaziq K. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple scroll reveal animation
+        const revealElements = document.querySelectorAll('.project-card, .timeline-item, .skill-tag, .edu-card');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 50) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initial style for reveal animations
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+        });
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
+</body>
+</html>
